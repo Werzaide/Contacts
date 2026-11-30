@@ -138,3 +138,15 @@ GitHub.sublime-settings
 !.vscode/launch.json 
 !.vscode/extensions.json 
 .history
+
+# Local virtual environments and configuration
+/activate/
+/.venv/
+/venv/
+.env.*
+!.env.example
+/db.sqlite3-*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
