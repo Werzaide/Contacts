@@ -23,7 +23,7 @@ class ContactForm(forms.ModelForm):
             'email', 'description', 'category',
             'picture',
             )
-        
+
 
     def clean(self):
         cleaned_data = self.cleaned_data
@@ -32,7 +32,7 @@ class ContactForm(forms.ModelForm):
 
         if first_name == last_name:
             msg = ValidationError(
-                    'First name cannot be the same as Last name',
+                    'First and last names cannot be identical.',
                     code='invalid'
                 )
             self.add_error('first_name', msg)
@@ -72,7 +72,7 @@ class RegisterForm(UserCreationForm):
             )
 
         return email
-    
+
 
 
 class RegisterUpdateForm(forms.ModelForm):
@@ -82,7 +82,7 @@ class RegisterUpdateForm(forms.ModelForm):
         required=True,
         help_text='Required.',
         error_messages={
-            'min_length': 'Please, add more than 2 letters.'
+            'min_length': 'Enter at least 2 characters.'
         }
     )
     last_name = forms.CharField(
@@ -101,10 +101,10 @@ class RegisterUpdateForm(forms.ModelForm):
     )
 
     password2 = forms.CharField(
-        label="Password 2",
+        label="Confirm password",
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
-        help_text='Use the same password as before.',
+        help_text='Repeat the new password.',
         required=False,
     )
     class Meta:
@@ -125,16 +125,16 @@ class RegisterUpdateForm(forms.ModelForm):
 
         if commit:
             user.save()
-        
+
         return user
 
     def clean(self):
         password1 = self.cleaned_data.get('password1')
         password2 = self.cleaned_data.get('password2')
-        
+
         if password1 or password2:
             if password1 != password2:
-                self.add_error('password2', ValidationError('Passwords does not match'))
+                self.add_error('password2', ValidationError('Passwords do not match.'))
 
         return super().clean()
 
@@ -150,8 +150,8 @@ class RegisterUpdateForm(forms.ModelForm):
                 )
 
         return email
-    
-    def clean_password(self):
+
+    def clean_password1(self):
         password1 = self.cleaned_data.get('password1')
 
         if password1:

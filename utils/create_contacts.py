@@ -24,7 +24,7 @@ if __name__ == '__main__':
     Contact.objects.all().delete()
     Category.objects.all().delete()
 
-    fake = faker.Faker('pt_pt')
+    fake = faker.Faker('en_GB')
     categories = ['Friends', 'Family', 'Known']
 
     django_categories = [Category(name=name) for name in categories]

@@ -1,17 +1,19 @@
-Iniciar o projeto Django
+# Original setup commands
 
+Historical notes from the initial Django project setup. For an existing checkout, follow the root README instead.
+
+```bash
 python -m venv venv
 . venv/bin/activate
 pip install django
 django-admin startproject project .
 
-Configurar o git
-
-git config --global user.name 'Seu nome'
-git config --global user.email 'seu_email@gmail.com'
+git config --global user.name 'Your name'
+git config --global user.email 'you@example.com'
 git config --global init.defaultBranch main
-# Configure o .gitignore
+# Configure .gitignore before committing.
 git init
 git add .
-git commit -m 'Mensagem'
-git remote add origin URL_DO_GIT
+git commit -m 'Initial commit'
+git remote add origin REPOSITORY_URL
+```

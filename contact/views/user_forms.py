@@ -13,7 +13,7 @@ def register(request):
 
         if form.is_valid():
             form.save()
-            messages.success(request, 'User Registered')
+            messages.success(request, 'Account created.')
             return redirect('contact:index')
 
     return render(
@@ -34,10 +34,10 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             auth.login(request, user)
-            messages.success(request, 'Login Successfully!')
+            messages.success(request, 'Logged in.')
             return redirect('contact:index')
-        
-        messages.error(request, 'Invalid Login')
+
+        messages.error(request, 'Invalid username or password.')
 
     return render(
         request,
@@ -50,7 +50,7 @@ def login_view(request):
 @login_required(login_url='contact:login')
 def user_update(request):
     form = RegisterUpdateForm(instance=request.user)
-    
+
     if request.method != 'POST':
         return render(
             request,
@@ -59,7 +59,7 @@ def user_update(request):
                 'form': form,
             }
         )
-    
+
     form = RegisterUpdateForm(data=request.POST, instance=request.user)
 
     if not form.is_valid():
@@ -69,8 +69,8 @@ def user_update(request):
             {
                 'form': form,
             }
-        )  
-      
+        )
+
     form.save()
 
     return redirect('contact:login')
